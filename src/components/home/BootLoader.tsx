@@ -2,15 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { Logo } from "@/components/media/Logo";
 import { cloudinaryPoster } from "@/lib/cloudinary";
 import { VIDEOS } from "@/lib/constants";
 
 /**
- * Boot Loader — design.md §2.2 (A1) "system start", ~4.0s, once per session.
- * GSAP timeline over VIDEOS.LOADER: dimmed video fade-in → logo light sweep →
- * vertical scanline → orange energy pulse across the phoenix → eye-ignite glow
- * → boot-log microtext + counter 0→100 → peak glow → fade/scale out.
+ * Boot Loader — video-only intro, ~4.0s, once per session.
+ * GSAP timeline over VIDEOS.LOADER: video fade-in →
+ * boot-log microtext + counter 0→100 → fade/scale out.
  *
  * Gate: sessionStorage "fenix-booted" — once per session. Skippable via
  * click / Esc / Enter (jumps to the exit beat). On finish (or when already
@@ -40,12 +38,6 @@ export function BootLoader() {
 
   const overlayRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const logoWrapRef = useRef<HTMLDivElement>(null);
-  const logoRef = useRef<HTMLDivElement>(null);
-  const sheenRef = useRef<HTMLDivElement>(null);
-  const scanlineRef = useRef<HTMLDivElement>(null);
-  const pulseRef = useRef<HTMLDivElement>(null);
-  const eyeRef = useRef<HTMLDivElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
@@ -101,7 +93,7 @@ export function BootLoader() {
     };
   }, [phase, simpleFade, finish]);
 
-  // Full A1 GSAP timeline (~4.0s).
+  // Full GSAP timeline (~4.0s) — video only.
   useEffect(() => {
     if (phase !== "show" || simpleFade) return;
     const overlay = overlayRef.current;
@@ -119,71 +111,12 @@ export function BootLoader() {
       });
       timelineRef.current = tl;
 
-      // 0.0–0.4s — video dim-in (capped at 35% brightness via CSS filter)
+      // 0.0–0.4s — video fade-in
       tl.fromTo(
         video,
         { opacity: 0 },
         { opacity: 1, duration: 0.4, ease: "power1.in" },
         0,
-      );
-
-      // 0.4–1.2s — logo wireframe light sweep (20% → 100% + diagonal sheen)
-      tl.fromTo(
-        logoWrapRef.current,
-        { opacity: 0.2 },
-        { opacity: 1, duration: 0.8, ease: "power2.inOut" },
-        0.4,
-      );
-      tl.fromTo(
-        sheenRef.current,
-        { xPercent: -160 },
-        { xPercent: 260, duration: 0.8, ease: "power2.inOut" },
-        0.4,
-      );
-
-      // 1.2–1.6s — vertical scanline pass across the logo
-      tl.fromTo(
-        scanlineRef.current,
-        { top: "0%", opacity: 0 },
-        { top: "100%", opacity: 1, duration: 0.4, ease: "power1.inOut" },
-        1.2,
-      );
-      tl.set(scanlineRef.current, { opacity: 0 }, 1.65);
-
-      // 1.6–2.2s — orange energy pulse travelling across the phoenix wings
-      tl.fromTo(
-        pulseRef.current,
-        { xPercent: -70, opacity: 0 },
-        { xPercent: 0, opacity: 0.9, duration: 0.35, ease: "power2.in" },
-        1.6,
-      );
-      tl.to(
-        pulseRef.current,
-        { xPercent: 70, opacity: 0, duration: 0.35, ease: "power2.out" },
-        1.95,
-      );
-
-      // 2.2–2.6s — eye ignite: focused radial pulse that peaks then settles
-      tl.fromTo(
-        eyeRef.current,
-        { opacity: 0, scale: 0.4 },
-        { opacity: 1, scale: 1.3, duration: 0.22, ease: "power2.out" },
-        2.2,
-      );
-      tl.to(eyeRef.current, { opacity: 0.55, scale: 1, duration: 0.18 }, 2.42);
-      tl.fromTo(
-        logoRef.current,
-        { filter: "drop-shadow(0 0 0px rgba(242,74,0,0))" },
-        {
-          filter: "drop-shadow(0 0 24px rgba(242,74,0,0.9))",
-          duration: 0.25,
-        },
-        2.2,
-      );
-      tl.to(
-        logoRef.current,
-        { filter: "drop-shadow(0 0 10px rgba(242,74,0,0.5))", duration: 0.15 },
-        2.45,
       );
 
       // 2.4–3.4s — boot-log microtext, one line every 250ms
@@ -214,17 +147,6 @@ export function BootLoader() {
           },
         },
         2.4,
-      );
-
-      // 3.4–3.7s — peak glow (drop-shadow 40px accent), counter holds 100
-      tl.to(
-        logoRef.current,
-        {
-          filter: "drop-shadow(0 0 40px rgba(242,74,0,0.95))",
-          duration: 0.3,
-          ease: "power2.in",
-        },
-        3.4,
       );
 
       // 3.7–4.0s — exit: fade + scale 1.0→1.04 (300ms, out-expo)
@@ -286,9 +208,7 @@ export function BootLoader() {
           if (e.key === "Escape" || e.key === "Enter") finish();
         }}
         className="fixed inset-0 z-[100] flex items-center justify-center bg-dark"
-      >
-        <Logo size="lg" href={null} className="h-[120px] w-auto" />
-      </div>
+      />
     );
   }
 
@@ -302,7 +222,7 @@ export function BootLoader() {
       onKeyDown={onKeyDown}
       className="fixed inset-0 z-[100] cursor-pointer overflow-hidden bg-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
     >
-      {/* Beat 1 — dimmed loader video (35% brightness) */}
+      {/* Video — full brightness */}
       <video
         ref={videoRef}
         src={VIDEOS.LOADER}
@@ -312,70 +232,10 @@ export function BootLoader() {
         playsInline
         preload="auto"
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover opacity-0 [filter:brightness(.35)]"
+        className="absolute inset-0 h-full w-full object-cover opacity-0"
       />
 
-      {/* Centered phoenix logo (~180px) with light sweep / scanline / pulse layers */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div
-          ref={logoWrapRef}
-          className="relative overflow-visible opacity-20"
-        >
-          <div ref={logoRef}>
-            <Logo
-              size="lg"
-              href={null}
-              className="h-[180px] w-auto"
-            />
-          </div>
-
-          {/* Beat 2 — diagonal white sheen sweeping across the logo */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden"
-          >
-            <div
-              ref={sheenRef}
-              className="absolute inset-y-[-20%] left-0 w-1/3 -skew-x-12 bg-white/40 blur-md mix-blend-overlay"
-            />
-          </div>
-
-          {/* Beat 3 — vertical scanline pass */}
-          <div
-            ref={scanlineRef}
-            aria-hidden="true"
-            className="pointer-events-none absolute left-[-12%] h-0.5 w-[124%] bg-white/80 opacity-0 blur-[1px]"
-            style={{ top: "0%" }}
-          />
-
-          {/* Beat 4 — orange energy pulse travelling across the wings */}
-          <div
-            ref={pulseRef}
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-[-30%] left-1/2 w-[160%] -translate-x-1/2 opacity-0 mix-blend-screen"
-            style={{
-              background:
-                "radial-gradient(closest-side, rgba(242,74,0,0.85), rgba(242,74,0,0.25) 55%, transparent 75%)",
-            }}
-          />
-
-          {/* Beat 5 — eye-ignite radial pulse (phoenix eye ≈ 51% x, 40% y) */}
-          <div
-            ref={eyeRef}
-            aria-hidden="true"
-            className="pointer-events-none absolute size-8 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0"
-            style={{
-              left: "51%",
-              top: "40%",
-              background:
-                "radial-gradient(circle, rgba(242,74,0,0.95), rgba(242,74,0,0.35) 45%, transparent 70%)",
-              boxShadow: "0 0 24px rgba(242,74,0,0.8)",
-            }}
-          />
-        </div>
-      </div>
-
-      {/* Beat 6 — boot-log microtext (bottom-left) */}
+      {/* Boot-log microtext (bottom-left) */}
       <div
         ref={logRef}
         aria-hidden="true"
@@ -391,7 +251,7 @@ export function BootLoader() {
         ))}
       </div>
 
-      {/* Beat 6 — counter 0→100 (bottom-right, tabular-nums) */}
+      {/* Counter 0→100 (bottom-right, tabular-nums) */}
       <span
         ref={counterRef}
         aria-hidden="true"
