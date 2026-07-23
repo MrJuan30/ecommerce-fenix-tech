@@ -1,0 +1,111 @@
+# =============================================================================
+# CONFIGURACIÓN DECAP CMS — FENIX TECH
+#
+# IMPORTANTE (cliente): reemplace "TU-USUARIO/fenix-tech" por el repositorio
+# real de GitHub donde viva este sitio (ej. "fenixtec/fenix-tech").
+# Para producción se requiere una GitHub OAuth App como backend de
+# autenticación (ver README.md). En desarrollo local puede usar
+# `npx decap-server` y el sitio tomará `local_backend: true`.
+# =============================================================================
+
+backend:
+  name: github
+  repo: "TU-USUARIO/fenix-tech" # <-- REEMPLAZAR con el repo del cliente
+  branch: main
+
+local_backend: true
+publish_mode: editorial_workflow
+locale: es
+
+media_folder: "public/products"
+public_folder: "/products"
+
+collections:
+  - name: "products"
+    label: "Productos"
+    folder: "content/products"
+    create: true
+    slug: "{{fields.slug}}"
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Marca", name: "brand", widget: "string" }
+      - label: "Categoría"
+        name: "category"
+        widget: "select"
+        options:
+          - { label: "Tarjetas Gráficas", value: "tarjetas-graficas" }
+          - { label: "PC Gamer", value: "pc-gamer" }
+          - { label: "Procesadores", value: "procesadores" }
+          - { label: "Memoria RAM", value: "memoria-ram" }
+          - { label: "Almacenamiento", value: "almacenamiento" }
+          - { label: "Monitores", value: "monitores" }
+      - label: "Precio (COP)"
+        name: "price"
+        widget: "number"
+        value_type: int
+        min: 0
+        step: 1000
+      - label: "Precio anterior (opcional)"
+        name: "compareAtPrice"
+        widget: "number"
+        value_type: int
+        required: false
+      - { label: "Stock", name: "stock", widget: "number", value_type: int, min: 0 }
+      - { label: "Destacado", name: "featured", widget: "boolean", default: false }
+      - { label: "Nuevo", name: "isNew", widget: "boolean", default: false, required: false }
+      - label: "Imágenes"
+        name: "images"
+        widget: "list"
+        min: 1
+        field: { label: "Imagen", name: "image", widget: "image" }
+      - label: "Descripción corta"
+        name: "shortDescription"
+        widget: "text"
+        maxlength: 160
+      - label: "Especificaciones"
+        name: "specs"
+        widget: "list"
+        fields:
+          - { label: "Característica", name: "label", widget: "string" }
+          - { label: "Valor", name: "value", widget: "string" }
+      - { label: "Descripción", name: "body", widget: "markdown" }
+      # Slug del archivo (nombre del .md sin extensión)
+      - { label: "Slug (URL)", name: "slug", widget: "string", hint: "Solo letras minúsculas, números y guiones. Ej: asus-dual-rtx-5070-oc-12gb" }
+
+  - name: "configuracion"
+    label: "Configuración"
+    files:
+      - name: "settings"
+        label: "Ajustes generales"
+        file: "content/settings.json"
+        fields:
+          - { label: "Nombre de la tienda", name: "name", widget: "string" }
+          - { label: "Razón social", name: "legalName", widget: "string" }
+          - { label: "WhatsApp (solo números, con indicativo)", name: "whatsapp", widget: "string" }
+          - { label: "Teléfono visible", name: "phoneDisplay", widget: "string" }
+          - { label: "Dirección", name: "address", widget: "string" }
+          - { label: "Ubicación", name: "location", widget: "string" }
+          - { label: "Correo electrónico", name: "email", widget: "string" }
+          - { label: "Instagram (URL)", name: "instagram", widget: "string" }
+          - { label: "Horario de atención", name: "hours", widget: "string" }
+          - { label: "Calificación promedio", name: "rating", widget: "number", value_type: float, step: 0.1, min: 0, max: 5 }
+          - { label: "Número de reseñas", name: "reviewsCount", widget: "number", value_type: int, min: 0 }
+          - { label: "Eslogan", name: "tagline", widget: "text" }
+          - label: "Anuncios (cinta superior)"
+            name: "announcements"
+            widget: "list"
+            field: { label: "Anuncio", name: "item", widget: "string" }
+      - name: "categories"
+        label: "Categorías"
+        file: "content/categories.json"
+        fields:
+          - label: "Categorías"
+            name: "categories"
+            widget: "list"
+            fields:
+              - { label: "Slug", name: "slug", widget: "string" }
+              - { label: "Nombre", name: "name", widget: "string" }
+              - { label: "Descripción", name: "description", widget: "text" }
+              - { label: "Imagen", name: "image", widget: "image" }

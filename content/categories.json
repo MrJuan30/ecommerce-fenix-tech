@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "tarjetas-graficas",
+    "name": "Tarjetas Gráficas",
+    "description": "Las GPU más potentes del mercado: NVIDIA serie 50 con DLSS 4 para 1080p, 1440p y 4K sin límites.",
+    "image": "/products/asus-dual-rtx-5070-oc-12gb-1.jpg"
+  },
+  {
+    "slug": "pc-gamer",
+    "name": "PC Gamer",
+    "description": "Equipos completos ensamblados a mano por Fenix Tech, probados y listos para jugar desde el primer día.",
+    "image": "/products/pc-gamer-fenix-ignite-1.jpg"
+  },
+  {
+    "slug": "procesadores",
+    "name": "Procesadores",
+    "description": "AMD Ryzen e Intel Core de última generación: el corazón que define el rendimiento de tu equipo.",
+    "image": "/products/amd-ryzen-7-9800x3d-1.jpg"
+  },
+  {
+    "slug": "memoria-ram",
+    "name": "Memoria RAM",
+    "description": "Kits DDR5 de alta velocidad y baja latencia, con y sin RGB, para exprimir tu plataforma al máximo.",
+    "image": "/products/corsair-vengeance-rgb-32gb-ddr5-6000-1.jpg"
+  },
+  {
+    "slug": "almacenamiento",
+    "name": "Almacenamiento",
+    "description": "SSDs NVMe ultrarrápidos para que tus juegos y programas carguen en segundos, no en minutos.",
+    "image": "/products/samsung-990-pro-2tb-nvme-1.jpg"
+  },
+  {
+    "slug": "monitores",
+    "name": "Monitores",
+    "description": "Pantallas gamer de alta tasa de refresco: desde QHD 180Hz hasta OLED 4K 240Hz con color profesional.",
+    "image": "/products/lg-ultragear-27-qhd-180hz-1.jpg"
+  }
+]

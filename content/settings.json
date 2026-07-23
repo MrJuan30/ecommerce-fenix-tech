@@ -1,0 +1,22 @@
+{
+  "name": "Fenix Tech",
+  "legalName": "Fenix Tec",
+  "whatsapp": "573157144620",
+  "phoneDisplay": "315 714 4620",
+  "address": "Ak 15 #78-33, Chapinero, Bogotá",
+  "location": "Centro Comercial Unilago",
+  "email": "ventas@fenixtech.com.co",
+  "instagram": "https://instagram.com/fenixtec",
+  "hours": "Lunes a Sábado: 9:00 a.m. – 7:00 p.m.",
+  "rating": 4.3,
+  "reviewsCount": 24,
+  "tagline": "Tu tienda tecnológica ideal para accesorios, periféricos, computadores gamer, redes y tecnología.",
+  "announcements": [
+    "Envíos a toda Colombia",
+    "Garantía en todos los productos",
+    "Ensamble profesional",
+    "Componentes 100% originales",
+    "Todos los medios de pago",
+    "Atención personalizada"
+  ]
+}
